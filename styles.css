@@ -1,2 +1,71 @@
-body { background:#f8f9fa; }
-.match-line input { width:70px; }
+/* Écran public mobile */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container-fluid {
+    padding: 1rem;
+}
+
+/* Titres plus lisibles sur mobile */
+h1, h2, h3, h4, h5 {
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* Tables responsive */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+table th, table td {
+    padding: 0.3rem 0.5rem;
+    text-align: center;
+}
+
+/* Poules et matchs */
+.match-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.match-line input {
+    width: 50px;
+    text-align: center;
+    margin: 0 0.2rem;
+}
+
+/* Classement final lisible */
+#finalRanking li {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+/* Badge sur mobile */
+.badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.4rem;
+}
+
+/* Couleurs pour la différence de points */
+.text-success {
+    color: #28a745 !important;
+}
+.text-danger {
+    color: #dc3545 !important;
+}
+
+/* Ajustements responsive */
+@media (max-width: 576px) {
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.3rem; }
+    h3 { font-size: 1.1rem; }
+    table { font-size: 0.8rem; }
+    .match-line input { width: 40px; }
+}
