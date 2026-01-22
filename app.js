@@ -65,38 +65,25 @@ function exitPublicMode() {
 
 function renderPublicPools() {
     return ["A", "B"].map(pool => `
-        <div class="mb-5">
+        <div class="mb-4">
             <h3 class="text-warning">Poule ${pool}</h3>
-            <table class="table table-dark table-bordered table-lg">
-                <thead>
-                    <tr>
-                        <th>Cl.</th>
-                        <th>Équipe</th>
-                        <th>V</th>
-                        <th>D</th>
-                        <th>PF</th>
-                        <th>PA</th>
-                        <th>+/-</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${state.pools[pool].map((p, i) => {
-                        const diff = p.pf - p.pa;
-                        return `
-                        <tr>
-                            <td><strong>${i + 1}</strong></td>
-                            <td>${p.name}</td>
-                            <td>${p.wins}</td>
-                            <td>${p.losses}</td>
-                            <td>${p.pf}</td>
-                            <td>${p.pa}</td>
-                            <td class="${diff >= 0 ? 'text-success' : 'text-danger'}">
-                                ${diff}
-                            </td>
-                        </tr>`;
-                    }).join("")}
-                </tbody>
-            </table>
+            <div class="d-flex flex-column gap-2">
+            ${state.pools[pool].map((p, i) => {
+                const diff = p.pf - p.pa;
+                return `
+                <div class="card p-2 shadow-sm d-flex justify-content-between align-items-center">
+                    <div class="d-flex justify-content-between w-100">
+                        <div><strong>Cl. ${i+1}</strong></div>
+                        <div>${p.name}</div>
+                        <div>V: ${p.wins}</div>
+                        <div>D: ${p.losses}</div>
+                        <div>PF: ${p.pf}</div>
+                        <div>PA: ${p.pa}</div>
+                        <div class="${diff>=0?'text-success':'text-danger'}">+/- ${diff}</div>
+                    </div>
+                </div>`;
+            }).join("")}
+            </div>
         </div>
     `).join("");
 }
